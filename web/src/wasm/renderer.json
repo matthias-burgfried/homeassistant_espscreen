@@ -127,6 +127,7 @@
       "look": "standard",
       "tier": "full",
       "boards": [
+        "elecrow5",
         "jc8048w550ci",
         "waveshare5"
       ]
