@@ -1,0 +1,96 @@
+# ESP Screens - Elecrow 5.0-inch IPS ESP32-S3, experimental. 800 x 480 RGB panel, 16 MB flash, 8 MB octal PSRAM,
+# PWM backlight and a GT911 capacitive-touch variant. The supplied resource-pack specification calls the panel
+# resistive, while its shipped GT911 demo and the tested touchscreen report address 0x5D. Check the board revision and
+# touch controller before installing. RGB pins and timings display color bars on real hardware; Tessera touch acceptance
+# using polling is not yet confirmed. See docs/ELECROW5.md.
+#
+# A board file is its hardware, its glass facts and its packages (docs/PROFILES.md).
+packages:
+  hardware: !include ../hardware/elecrow5-rgb.yaml
+  look: !include ../looks/standard.yaml
+  large_icons: !include ../features/large-icons.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  backlight: !include ../features/backlight.yaml
+  camera: !include ../features/camera.yaml
+  self_test: !include ../features/self-test.yaml
+
+substitutions:
+  # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
+  BOARD_ID: "elecrow5"
+  DEVICE_NAME: "elecrow5-new"
+  DEVICE_FRIENDLY_NAME: "My Elecrow 5"
+
+  # The glass: 800 x 480 pixels at the measured diagonal density for the 5-inch panel.
+  PANEL_W: "800"
+  PANEL_H: "480"
+  DISPLAY_DPI: "186.590"
+  # The tile grid: columns and rows of cells lying down, and standing up.
+  GRID_COLS: "3"
+  GRID_ROWS: "3"
+  GRID_COLS_PORTRAIT: "1"
+  GRID_ROWS_PORTRAIT: "5"
+  LVGL_BUFFER_SIZE: "12%"                       # LVGL's draw buffer as a share of the screen
+
+  # This board has 16 MB flash and octal PSRAM. The shared ESP32-S3 RGB package configures the latter.
+  SCREEN_MAX_TILES: "128"
+  SCREEN_MAX_PAGES: "24"
+  SCREEN_MAX_BAR_ITEMS: "12"
+
+# The manufacturer's Arduino RGB demo and IO allocation table agree on these pins. Timings below match the setup
+# physically verified with LVGL color bars.
+esp32:
+  flash_size: 16MB
+
+logger:
+  # The USB-C connector routes through a CH340 to UART0; GPIO19/20 are used for the touch I2C bus.
+  hardware_uart: UART0
+
+i2c:
+  - id: touch_bus
+    sda: GPIO19
+    scl: GPIO20
+    scan: true
+    frequency: 100kHz
+
+output:
+  - platform: ledc
+    id: gpio_backlight_pwm
+    pin: GPIO2
+    frequency: 1220Hz
+
+touchscreen:
+  - platform: gt911
+    id: ts_touch
+    i2c_id: touch_bus
+    display: my_display
+    address: 0x5D
+    reset_pin: GPIO38
+    # GPIO0 is the BOOT strap, not the touch interrupt. GT911 polling works without the optional interrupt pin.
+    update_interval: 20ms
+
+display:
+  - platform: rpi_dpi_rgb
+    id: my_display
+    color_order: RGB
+    invert_colors: true
+    dimensions:
+      width: ${PANEL_W}
+      height: ${PANEL_H}
+    data_pins:
+      red: [GPIO45, GPIO48, GPIO47, GPIO21, GPIO14]
+      green: [GPIO5, GPIO6, GPIO7, GPIO15, GPIO16, GPIO4]
+      blue: [GPIO8, GPIO3, GPIO46, GPIO9, GPIO1]
+    de_pin: GPIO40
+    hsync_pin: GPIO39
+    vsync_pin: GPIO41
+    pclk_pin: GPIO42
+    pclk_frequency: 13.3MHz
+    pclk_inverted: true
+    hsync_pulse_width: 4
+    hsync_front_porch: 12
+    hsync_back_porch: 16
+    vsync_pulse_width: 4
+    vsync_front_porch: 10
+    vsync_back_porch: 10
+    update_interval: never
+    auto_clear_enabled: false

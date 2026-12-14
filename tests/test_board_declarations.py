@@ -31,10 +31,9 @@ STILL_HELD = {
     'esp32': (
         'crowpanel101', 'cyd-2432s028', 'freenove-fnk0104s', 'guition-4848s040', 'guition-jc3248w535',
         'guition-jc8048w550c-i', 'hosyond40', 'reterminald1001', 'seeed-reterminal-sticky',
-        'seeed-sensecap-indicator-d1',
-        'sunton-8048s070', 'waveshare-esp32s3-35', 'waveshare-esp32s3-43', 'waveshare-esp32s3-4b',
-        'waveshare-esp32s3-4v4', 'waveshare-esp32s3-7', 'waveshare-esp32s3-7b', 'waveshare43c',
-        'wavesharep4', 'wavesharep47', 'wavesharep47b', 'wt32sc01plus',
+        'seeed-sensecap-indicator-d1', 'sunton-8048s070', 'waveshare-esp32s3-35', 'waveshare-esp32s3-43',
+        'waveshare-esp32s3-4b', 'waveshare-esp32s3-4v4', 'waveshare-esp32s3-7', 'waveshare-esp32s3-7b', 'waveshare43c',
+        'wavesharep4', 'wavesharep47', 'wavesharep47b', 'wt32sc01plus', 'elecrow5',
     ),
     'esp_ldo': ('crowpanel101',),
     'esphome': (
@@ -48,7 +47,7 @@ STILL_HELD = {
     'i2c': (
         'freenove-fnk0104s', 'guition-4848s040', 'guition-jc3248w535', 'guition-jc8048w550c-i', 'reterminald1001',
         'seeed-reterminal-sticky', 'seeed-sensecap-indicator-d1', 'sunton-8048s070', 'waveshare-esp32s3-35',
-        'waveshare-esp32s3-4b', 'waveshare-esp32s3-4v4', 'wt32sc01plus',
+        'waveshare-esp32s3-4b', 'waveshare-esp32s3-4v4', 'wt32sc01plus', 'elecrow5',
     ),
     'i2s_audio': ('crowpanel101',),
     'interval': ('reterminald1001',),
@@ -57,7 +56,7 @@ STILL_HELD = {
         'guition-4848s040', 'guition-jc8048w550c-i', 'reterminald1001', 'seeed-reterminal-sticky',
         'seeed-sensecap-indicator-d1',
         'sunton-8048s070', 'waveshare-esp32s3-4b', 'waveshare-esp32s3-4v4', 'waveshare-esp32s3-7b', 'waveshare43c',
-        'wavesharep47b',
+        'wavesharep47b', 'elecrow5',
     ),
     'microphone': ('crowpanel101',),
     'motion': ('reterminald1001', 'seeed-reterminal-sticky',),
@@ -65,7 +64,7 @@ STILL_HELD = {
         'crowpanel101', 'cyd-2432s028', 'freenove-fnk0104s', 'guition-4848s040', 'guition-jc3248w535',
         'guition-jc8048w550c-i', 'hosyond40', 'reterminald1001', 'seeed-sensecap-indicator-d1', 'sunton-8048s070',
         'waveshare-esp32s3-35', 'waveshare-esp32s3-4b', 'waveshare-esp32s3-4v4', 'wavesharep4',
-        'wavesharep47', 'wavesharep47b', 'wt32sc01plus',
+        'wavesharep47', 'wavesharep47b', 'wt32sc01plus', 'elecrow5',
     ),
     'pca9554': ('seeed-sensecap-indicator-d1', 'waveshare-esp32s3-35', 'waveshare-esp32s3-4b',),
     'psram': (
@@ -89,20 +88,18 @@ STILL_HELD = {
     'xl9535': ('reterminald1001',),
     'display': (
         'crowpanel101', 'cyd-2432s028-ili9342', 'cyd-2432s028', 'freenove-fnk0104s', 'guition-4848s040',
-        'guition-jc1060p470-v2', 'guition-jc1060p470', 'guition-jc3248w535', 'guition-jc4880p443',
-        'guition-jc8012p4a1', 'guition-jc8048w550c-i', 'hosyond40',
-        'reterminald1001', 'seeed-reterminal-sticky', 'sunton-8048s070', 'tab5',
-        'waveshare-esp32s3-35',
-        'waveshare-esp32s3-43', 'waveshare-esp32s3-4b', 'waveshare-esp32s3-4v4', 'waveshare-esp32s3-7',
-        'waveshare-esp32s3-7b', 'waveshare43c', 'wavesharep47', 'wavesharep47b',
-        'wt32sc01plus',
+        'guition-jc1060p470-v2', 'guition-jc1060p470', 'guition-jc3248w535', 'guition-jc4880p443', 'guition-jc8012p4a1',
+        'guition-jc8048w550c-i', 'hosyond40', 'reterminald1001', 'seeed-reterminal-sticky', 'sunton-8048s070', 'tab5',
+        'waveshare-esp32s3-35', 'waveshare-esp32s3-43', 'waveshare-esp32s3-4b', 'waveshare-esp32s3-4v4',
+        'waveshare-esp32s3-7', 'waveshare-esp32s3-7b', 'waveshare43c', 'wavesharep47', 'wavesharep47b', 'wt32sc01plus',
+        'elecrow5',
     ),
     'touchscreen': (
         'crowpanel101', 'cyd-2432s028', 'freenove-fnk0104s', 'guition-4848s040', 'guition-jc3248w535',
         'guition-jc4880p443', 'guition-jc8012p4a1', 'guition-jc8048w550c-i', 'hosyond40', 'reterminald1001',
         'seeed-reterminal-sticky', 'sunton-8048s070', 'tab5', 'waveshare-esp32s3-35',
         'waveshare-esp32s3-4b', 'waveshare-esp32s3-4v4', 'wavesharep4', 'wavesharep47', 'wavesharep47b',
-        'wt32sc01plus',
+        'wt32sc01plus', 'elecrow5',
     ),
 }
 

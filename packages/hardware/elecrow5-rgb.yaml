@@ -1,0 +1,10 @@
+# ESP Screens - the Elecrow CrowPanel 5-inch ESP32-S3's OPI PSRAM platform settings.
+# The pinout and RGB timings are stated by the board file; this package only selects the module memory type.
+
+packages:
+  chip: !include esp32s3-rgb.yaml
+
+esphome:
+  platformio_options:
+    board_build.esp-idf.memory_type: qio_opi
+    board_build.flash_mode: dio
